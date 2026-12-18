@@ -1,0 +1,183 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[paperwidth=8.5in,paperheight=11in,%
+            left=0.3727in,right=0.36in,top=0.19in,bottom=0.27in,%
+            includeheadfoot,headsep=0pt,footskip=0pt]{geometry}
+
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
+
+% ---- fonts ----------------------------------------------------------
+\newfontfamily\timesfont{Times New Roman}          % body font (system)
+\newfontfamily\arialfont{Arial}                    % bullet glyph (system)
+\newfontfamily\kanitfont{Kanit-Regular.ttf}[Path=./]   % name / contact line
+\newfontfamily\latofont{Lato-Regular.ttf}[Path=./]     % summary lines
+
+\setmainfont{Times New Roman}
+
+% Google Docs uses a 1.15x line height; tune linespread to match (~12.65pt at 11pt).
+\linespread{0.933}\selectfont
+\parindent=0pt
+\pagestyle{empty}
+
+% ---- colors ---------------------------------------------------------
+\definecolor{linkblue}{HTML}{4A86E8}   % clickable links / company names
+\definecolor{jobtitle}{HTML}{B45F06}   % bold job titles (dark orange)
+\definecolor{graytext}{HTML}{434343}   % dark gray text
+\definecolor{lightgray}{HTML}{666666}  % light gray meta text
+\colorlet{ulcolor}{jobtitle}
+
+% blue clickable link
+\newcommand{\clink}[2]{\href{#1}{\textcolor{linkblue}{#2}}}
+
+% ---- bullet list ----------------------------------------------------
+\newlist{resbullets}{itemize}{1}
+\setlist[resbullets]{%
+  label={\raisebox{-2.5pt}{\arialfont\fontsize{15}{18}\selectfont\textbullet}},
+  leftmargin=21pt, labelwidth=12pt, labelsep=9pt,
+  itemindent=0pt, parsep=0pt, itemsep=0pt,
+  topsep=1pt, partopsep=0pt}
+
+% ---- entry macros ---------------------------------------------------
+% #1 title (orange bold underlined)   #2 tech stack (gray bold, right)
+% #3 company/subtitle link (blue, left)   #4 meta: location | dates (right)
+\newcommand{\entry}[4]{%
+  \noindent\textbf{\color{jobtitle}\uline{#1}}\hfill\textbf{\color{graytext}#2}\\[1pt]
+  \noindent#3\hfill{\color{lightgray}#4}%
+  \par}
+% project entry: same format as experience (orange bold underlined title)
+\newcommand{\entryp}[4]{%
+  \noindent\textbf{\color{jobtitle}\uline{#1}}\hfill\textbf{\color{graytext}#2}\\[1pt]
+  \noindent#3\hfill{\color{lightgray}#4}%
+  \par}
+% variant with linked title (href + display text)
+\newcommand{\entryl}[5]{%
+  \noindent\textbf{\color{jobtitle}\uline{\href{#1}{#2}}}\hfill\textbf{\color{graytext}#3}\\[1pt]
+  \noindent#4\hfill{\color{lightgray}#5}%
+  \par}
+
+% thin rule under section headings (Google Docs style)
+\newcommand{\sectionhead}[1]{%
+  \par\vspace{2pt}%
+  {\timesfont\bfseries\fontsize{12}{14}\selectfont #1}%
+  \par\vspace{1pt}
+  {\color{black}\hrule height 0.4pt}%
+  \vspace{3pt}}
+
+\begin{document}
+
+% ================= header =================
+{\centering
+  {\kanitfont\fontsize{24}{28}\selectfont Jason Feng}\\[6pt]
+  {\kanitfont\fontsize{10}{12}\selectfont
+   Bay Area, CA\hspace{1.5em}%
+   \clink{https://jasonfeng365.github.io}{jasonfeng365.github.io}\hspace{1.5em}%
+   \clink{https://www.linkedin.com/in/jasonfeng365}{linkedin.com/in/jasonfeng365}\hspace{1.5em}%
+   \href{mailto:jasonfeng365@gmail.com}{jasonfeng365@gmail.com}}\par}
+
+\vspace{4pt}
+{\color{black}\hrule height 0.4pt}
+\vspace{4pt}
+{\centering\latofont\fontsize{10}{12}\selectfont
+M.S.\ Computer Science student at UCLA building end-to-end backend and cloud-native systems; 1st place, 2023 PacNW ICPC\par
+Software engineering intern at Oracle and AgScout.ai; ICPC Pacific Northwest judge; 2025 NA Championship contestant\par}
+
+% ================= experience =================
+\sectionhead{EXPERIENCE}
+
+\entryl{https://icpc.global/}{Judge}{Codeforces/Polygon, C++, LaTeX}
+       {\clink{https://icpc.global/}{International Collegiate Programming Contest}}
+       {Remote \textbar\ \emph{May 2025 -- Present}}
+\begin{resbullets}
+  \item Co-wrote annual \clink{https://pnw.na.icpc.global/}{regional ICPC contests} from a pool of \clink{https://jasonfeng365.github.io/challenges/}{150+ original coding challenges} for 450+ collegiate contestants
+  \item Engineered problem-specific input generators and validators to construct adversarial test cases to stress-test submissions
+  \item Independently authored \clink{https://jasonfeng365.github.io/scpe/}{biannual competitions for Sierra College}; led student teams to host \clink{https://acpc-ucd.com/}{annual UC Davis contests}
+\end{resbullets}
+
+\vspace{1pt}
+\entryl{https://www.oracle.com/}{Software Engineering Intern}{AI Agent Studio, Oracle Fusion Cloud, Oracle ATLAS, internal tooling}
+       {\clink{https://www.oracle.com/}{Oracle}}
+       {Redwood Shores, CA \textbar\ \emph{June 2026 -- September 2026}}
+\begin{resbullets}
+  \item Developed an OCR and business-summary workflow in AI Agent Studio, now in production for sales teams
+  \item Built an evaluation metric for AI CI/CD repair agents, measuring cost and quality across 50+ pipeline failures
+  \item Designed a framework for secure AI with policy, permission, and user-approval systems to evaluate risky agent actions
+\end{resbullets}
+
+\vspace{1pt}
+\entryl{https://agscout.ai/}{Android Development Intern}{Android, GCP, tus, Kotlin, Node.js, Express, Kubernetes}
+       {\clink{http://agscout.ai}{AgScout.ai}}
+       {Davis, CA \textbar\ \emph{June 2025 -- September 2025}}
+\begin{resbullets}
+  \item Built an Android background service for resumable GCS transfers of 200K--400K images (up to 300GB) per scan
+  \item Built reliable large-file transfers with resumability, chunking, retries, network monitoring, and authentication
+  \item Implemented charging- and network-aware upload scheduling with multithreaded bursts, reaching 200Mbps throughput
+\end{resbullets}
+
+\vspace{1pt}
+\entryl{https://lepsucd.com/}{Embedded Systems Research Assistant}{Qt Creator, Doxygen, Lambda, API Gateway}
+       {\clink{https://lepsucd.com/}{Laboratory for Embedded and Programmable Systems}}
+       {Davis, CA \textbar\ \emph{July 2024 -- February 2025}}
+\begin{resbullets}
+  \item Extended a Qt signal-processing GUI to visualize frequency-domain data using FFT with a variable 1--16 second sample rate
+  \item Built a Qt-based iPhone application to wirelessly synchronize data with a desktop Qt application over websocket
+\end{resbullets}
+
+% ================= projects =================
+\sectionhead{PROJECTS}
+
+\entryp{\href{https://jasonfeng365.github.io/canis/}{CANIS}}
+      {Spring, Gradle, OCI, Google Apps Script, \clink{https://jmesnil.net/stomp-websocket/doc/}{STOMP}}
+      {\clink{https://jasonfeng365.github.io/canis/}{Contest Administration, Notifications, and Information System}}
+      {Project deployed at UC Davis + Sierra \textbar\ \emph{July 2024 -- Present}}
+\begin{resbullets}
+  \item Independently developed a Spring web app automating contest administration, serving contests with 110+ contestants
+  \item Deployed and maintained REST and STOMP websocket server on OCI for signup data and schedulable notifications
+  \item Built a real-time information system with customizable notifications, live stats, and Google SSO for multiple organizers
+\end{resbullets}
+
+\vspace{1pt}
+\entryp{\href{https://github.com/UCD-193AB-ws24/CycleGuardFrontend}{CycleGuard}}
+      {Flutter, Spring, Cloud Run, DynamoDB}
+      {\clink{https://github.com/UCD-193AB-ws24/CycleGuardFrontend}{Gamified embedded smart helmet and smartphone interface}}
+      {UC Davis Capstone Project \textbar\ \emph{January 2025 -- June 2025}}
+\begin{resbullets}
+  \item Built a cross-platform mobile app with a 7-person team, integrating a custom smart helmet over Bluetooth Low Energy
+  \item Designed and implemented a \clink{https://github.com/UCD-193AB-ws24/CycleGuardBackend}{Spring backend}, including API and application logic, deployed on Google Cloud Run
+\end{resbullets}
+
+\vspace{1pt}
+\entryp{\href{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/}{Build Your Own Labyrinth}}
+      {C, Flask, AWS IoT, Bootstrap, Vue.js, Fabric.js}
+      {\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/}{2.5D isomorphic maze game for TI LaunchPad microcontroller}}
+      {UC Davis Embedded Systems \textbar\ \emph{May 2024 -- June 2024}}
+\begin{resbullets}
+  \item Built a \clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/about/\#implementation}{2.5D isomorphic rendering and physics engine} from scratch in C for a TI LaunchPad with a 128×128 display
+  \item Developed a full-stack level creation pipeline connecting an AWS IoT REST API and Fabric.js \clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/level-editor/}{editor}/\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/levels-and-leaderboards/}{viewer}
+\end{resbullets}
+
+% ================= education =================
+\sectionhead{EDUCATION}
+
+\noindent\textbf{UCLA Samueli School of Engineering}\hfill\textbf{\color{graytext}Los Angeles, CA}\\
+\noindent{\color{graytext}M.S.\ Computer Science; GPA 3.85; expected June 2027}\hfill{\color{lightgray}\emph{September 2025 -- June 2027}}\\
+\noindent{\color{graytext}Relevant coursework: Software Engineering, Big Data Systems, NLP, Accelerating Science with Generative AI}\\
+\noindent{\color{graytext}Teaching Assistant, Software Construction: led 60 students in React, Node.js, and Python full-stack development}
+
+\vspace{3pt}
+\noindent\textbf{UC Davis College of Engineering}\hfill\textbf{\color{graytext}Davis, CA}\\
+\noindent{\color{graytext}Sole recipient of the \clink{https://cs.ucdavis.edu/news/outstanding-senior-spotlight-jason-feng}{2025 Computer Science and Engineering Outstanding Senior award}}\hfill{\color{lightgray}\emph{September 2023 -- June 2025}}\\
+\noindent{\color{graytext}Computer Science and Engineering, B.S. with highest honors; GPA 4.0}
+
+% ================= skills =================
+\sectionhead{SKILLS}
+
+\noindent\textbf{LANGUAGES \textbar}\ {\color{graytext}Java, Python, Kotlin, C++, Go, C, C\#, Dart, JavaScript, HTML}\\
+\noindent\textbf{LIBRARIES \textbar}\ {\color{graytext}Spring, Flask, PyTorch, Keras, TensorFlow, Flutter, Qt, Unity, Bootstrap, Vue.js, Node.js, Fabric.js}\\
+\noindent\textbf{TECHNOLOGIES \textbar}\ {\color{graytext}Gradle, Git, AWS, GCP, OCI, Docker, Kubernetes, Android, ARM, PostgreSQL, Doxygen, Selenium}
+
+\end{document}
