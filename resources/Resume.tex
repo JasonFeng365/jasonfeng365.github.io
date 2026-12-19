@@ -1,4 +1,3 @@
-
 \documentclass[11pt]{article}
 
 \usepackage[paperwidth=8.5in,paperheight=11in,%
@@ -25,44 +24,42 @@
 \pagestyle{empty}
 
 % ---- colors ---------------------------------------------------------
-\definecolor{linkblue}{HTML}{4A86E8}   % clickable links / company names
+\definecolor{linkblue}{HTML}{257bb0}   % clickable links / company names (darkened)
 \definecolor{jobtitle}{HTML}{B45F06}   % bold job titles (dark orange)
 \definecolor{graytext}{HTML}{434343}   % dark gray text
 \definecolor{lightgray}{HTML}{666666}  % light gray meta text
 \colorlet{ulcolor}{jobtitle}
 
-% blue clickable link
-\newcommand{\clink}[2]{\href{#1}{\textcolor{linkblue}{#2}}}
+% blue clickable link (underlined so it reads as a link)
+\newcommand{\clink}[2]{\href{#1}{\textcolor{linkblue}{\uline{#2}}}}
+% bold tech keyword inside a bullet
+\newcommand{\tb}[1]{\textbf{#1}}
 
 % ---- bullet list ----------------------------------------------------
 \newlist{resbullets}{itemize}{1}
 \setlist[resbullets]{%
   label={\raisebox{-2.5pt}{\arialfont\fontsize{15}{18}\selectfont\textbullet}},
   leftmargin=21pt, labelwidth=12pt, labelsep=9pt,
-  itemindent=0pt, parsep=0pt, itemsep=0pt,
+  itemindent=0pt, parsep=0pt, itemsep=-1pt,
   topsep=1pt, partopsep=0pt}
 
+% vertical space before each entry (~25% of 11pt font height); fine-tune here
+\newlength{\entrygap}
+\setlength{\entrygap}{2.75pt}
+
 % ---- entry macros ---------------------------------------------------
-% #1 title (orange bold underlined)   #2 tech stack (gray bold, right)
-% #3 company/subtitle link (blue, left)   #4 meta: location | dates (right)
+% Company/subtitle (orange bold underlined, left) + meta: location | dates (right)
+% on line 1; position title (dark blue bold, left) + tech stack (gray bold, right)
+% on line 2.
 \newcommand{\entry}[4]{%
-  \noindent\textbf{\color{jobtitle}\uline{#1}}\hfill\textbf{\color{graytext}#2}\\[1pt]
-  \noindent#3\hfill{\color{lightgray}#4}%
-  \par}
-% project entry: same format as experience (orange bold underlined title)
-\newcommand{\entryp}[4]{%
-  \noindent\textbf{\color{jobtitle}\uline{#1}}\hfill\textbf{\color{graytext}#2}\\[1pt]
-  \noindent#3\hfill{\color{lightgray}#4}%
-  \par}
-% variant with linked title (href + display text)
-\newcommand{\entryl}[5]{%
-  \noindent\textbf{\color{jobtitle}\uline{\href{#1}{#2}}}\hfill\textbf{\color{graytext}#3}\\[1pt]
-  \noindent#4\hfill{\color{lightgray}#5}%
+  \vspace{\entrygap}%
+  \noindent\textbf{\color{jobtitle}\uline{#1}}\hfill{\color{lightgray}#3}\\[1pt]
+  \noindent\textbf{\color{linkblue}#2}\hfill\textbf{\color{graytext}#4}%
   \par}
 
 % thin rule under section headings (Google Docs style)
 \newcommand{\sectionhead}[1]{%
-  \par\vspace{2pt}%
+  \par\vspace{\entrygap}%
   {\timesfont\bfseries\fontsize{12}{14}\selectfont #1}%
   \par\vspace{1pt}
   {\color{black}\hrule height 0.4pt}%
@@ -79,99 +76,97 @@
    \clink{https://www.linkedin.com/in/jasonfeng365}{linkedin.com/in/jasonfeng365}\hspace{1.5em}%
    \href{mailto:jasonfeng365@gmail.com}{jasonfeng365@gmail.com}}\par}
 
-\vspace{4pt}
-{\color{black}\hrule height 0.4pt}
-\vspace{4pt}
-{\centering\latofont\fontsize{10}{12}\selectfont
-M.S.\ Computer Science student at UCLA building end-to-end backend and cloud-native systems; 1st place, 2023 PacNW ICPC\par
-Software engineering intern at Oracle and AgScout.ai; ICPC Pacific Northwest judge; 2025 NA Championship contestant\par}
+% ================= education =================
+\sectionhead{EDUCATION}
+
+\vspace{\entrygap}
+\noindent\textbf{UCLA Samueli School of Engineering}\hfill\textbf{\color{graytext}Los Angeles, CA}\\
+\noindent{\color{graytext}M.S.\ Computer Science; GPA 3.85}\hfill{\color{lightgray}\emph{September 2025 -- June 2027}}\\
+\noindent{\color{graytext}Coursework: Software Engineering, Big Data Systems, NLP, Accelerating Science with Generative AI}
+
+\vspace{\entrygap}
+\noindent\textbf{UC Davis College of Engineering}\hfill\textbf{\color{graytext}Davis, CA}\\
+\noindent{\color{graytext}B.S.\ Computer Science and Engineering with highest honors; GPA 4.0}\hfill{\color{lightgray}\emph{September 2023 -- June 2025}}\\
+\noindent{\color{graytext}Sole recipient of the \clink{https://cs.ucdavis.edu/news/outstanding-senior-spotlight-jason-feng}{2025 Computer Science and Engineering Outstanding Senior award}}\\
+\noindent{\color{graytext}Coursework: Networking, Machine Learning, Algorithms, Embedded Systems, Operating Systems, Programming Languages}
 
 % ================= experience =================
 \sectionhead{EXPERIENCE}
 
-\entryl{https://icpc.global/}{Judge}{Codeforces/Polygon, C++, LaTeX}
-       {\clink{https://icpc.global/}{International Collegiate Programming Contest}}
+\entry{\href{https://www.oracle.com/}{Oracle}}{Software Engineering Intern}
+       {Redwood Shores, CA \textbar\ \emph{June 2026 -- September 2026}}
+       {AI Agent Studio, Oracle Fusion Cloud, Oracle ATLAS, internal tooling}
+\begin{resbullets}
+  \item Developed an OCR and business-summary workflow in \tb{AI Agent Studio}, now in production for sales teams
+  \item Created an evaluation metric for AI CI/CD repair agents, measuring cost and quality across 50+ pipeline failures
+  \item Architected a framework for secure AI with policy, permission, and user-approval systems to evaluate risky agent actions
+\end{resbullets}
+
+\entry{\href{http://agscout.ai}{AgScout.ai}}{Android Development Intern}
+       {Davis, CA \textbar\ \emph{June 2025 -- September 2025}}
+       {Android, GCP, tus, Kotlin, Node.js, Express, Kubernetes}
+\begin{resbullets}
+  \item Engineered an \tb{Android} background service for resumable \tb{GCS} transfers of 200K--400K images (up to 300GB) per scan
+  \item Implemented reliable large-file transfers with resumability, chunking, retries, network monitoring, and authentication
+  \item Delivered charging- and network-aware upload scheduling with multithreaded bursts, reaching 200Mbps throughput
+\end{resbullets}
+
+\entry{\href{https://lepsucd.com/}{Laboratory for Embedded and Programmable Systems}}{Embedded Systems Research Assistant}
+       {Davis, CA \textbar\ \emph{July 2024 -- February 2025}}
+       {Qt Creator, Doxygen, AWS Lambda, API Gateway}
+\begin{resbullets}
+  \item Extended a \tb{Qt} GUI to visualize frequency-domain data using FFT with a variable 1--16 second sample rate
+  \item Shipped a \tb{Qt}-based iPhone app to sync data with a desktop application over websocket via \tb{AWS Lambda} and \tb{API Gateway}
+\end{resbullets}
+
+% ================= projects =================
+\sectionhead{PROJECTS}
+
+\entry{\href{https://jasonfeng365.github.io/canis/}{CANIS}}{Contest Administration, Notifications, and Information System}
+       {Project deployed at UC Davis + Sierra \textbar\ \emph{July 2024 -- Present}}
+       {Spring, Gradle, OCI, Google Apps Script, STOMP}
+\begin{resbullets}
+  \item Developed a \tb{Spring} web app automating contest administration, serving contests with 110+ contestants
+  \item Deployed and maintained a \tb{REST} and \tb{STOMP} websocket server on \tb{OCI} for signup data and schedulable notifications
+  \item Created a real-time information system with customizable notifications, live stats, and \tb{Google SSO} for multiple organizers
+\end{resbullets}
+
+\entry{\href{https://github.com/UCD-193AB-ws24/CycleGuardFrontend}{CycleGuard}}{Gamified embedded smart helmet and smartphone interface}
+       {UC Davis Capstone Project \textbar\ \emph{January 2025 -- June 2025}}
+       {Flutter, Spring, Cloud Run, DynamoDB}
+\begin{resbullets}
+  \item Led a 7-person team building a cross-platform \tb{Flutter} app, integrating a custom smart helmet over Bluetooth Low Energy
+  \item Implemented a \tb{\clink{https://github.com/UCD-193AB-ws24/CycleGuardBackend}{Spring}} backend with \tb{DynamoDB}, including API and application logic, deployed on \tb{Google Cloud Run}
+\end{resbullets}
+
+\entry{\href{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/}{Build Your Own Labyrinth}}{2.5D isomorphic maze game for TI LaunchPad microcontroller}
+       {UC Davis Embedded Systems \textbar\ \emph{May 2024 -- June 2024}}
+       {C, Flask, AWS IoT, Bootstrap, Vue.js, Fabric.js}
+\begin{resbullets}
+  \item Engineered a \tb{\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/about/\#implementation}{2.5D isomorphic rendering and physics engine}} from scratch in \tb{C} for a TI LaunchPad with a 128×128 display
+  \item Created a full-stack level creation pipeline connecting an \tb{AWS IoT} REST API and \tb{Fabric.js} \clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/level-editor/}{editor}/\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/levels-and-leaderboards/}{viewer}
+\end{resbullets}
+
+% ================= service =================
+\sectionhead{SERVICE}
+
+\entry{\href{https://icpc.global/}{International Collegiate Programming Contest}}{Judge}
        {Remote \textbar\ \emph{May 2025 -- Present}}
+       {Codeforces/Polygon, C++, LaTeX}
 \begin{resbullets}
   \item Co-wrote annual \clink{https://pnw.na.icpc.global/}{regional ICPC contests} from a pool of \clink{https://jasonfeng365.github.io/challenges/}{150+ original coding challenges} for 450+ collegiate contestants
   \item Engineered problem-specific input generators and validators to construct adversarial test cases to stress-test submissions
   \item Independently authored \clink{https://jasonfeng365.github.io/scpe/}{biannual competitions for Sierra College}; led student teams to host \clink{https://acpc-ucd.com/}{annual UC Davis contests}
 \end{resbullets}
 
-\vspace{1pt}
-\entryl{https://www.oracle.com/}{Software Engineering Intern}{AI Agent Studio, Oracle Fusion Cloud, Oracle ATLAS, internal tooling}
-       {\clink{https://www.oracle.com/}{Oracle}}
-       {Redwood Shores, CA \textbar\ \emph{June 2026 -- September 2026}}
+\entry{UCLA Samueli School of Engineering}{Teaching Assistant, Software Construction}
+       {Los Angeles, CA \textbar\ \emph{September 2026 -- December 2026}}
+       {React, Node.js, Python, Git, Shell Scripting, Regex}
 \begin{resbullets}
-  \item Developed an OCR and business-summary workflow in AI Agent Studio, now in production for sales teams
-  \item Built an evaluation metric for AI CI/CD repair agents, measuring cost and quality across 50+ pipeline failures
-  \item Designed a framework for secure AI with policy, permission, and user-approval systems to evaluate risky agent actions
+  \item Led 120 students in full-stack development, covering design patterns, databases, security, and React/Node/Python
+  \item Ran weekly sections on UML, networking, and information hiding; circulated to answer questions and check progress
+  \item Built a grading tool that groups 720 submissions by team and week and syncs rubric scores to Gradescope via \tb{Selenium}
 \end{resbullets}
-
-\vspace{1pt}
-\entryl{https://agscout.ai/}{Android Development Intern}{Android, GCP, tus, Kotlin, Node.js, Express, Kubernetes}
-       {\clink{http://agscout.ai}{AgScout.ai}}
-       {Davis, CA \textbar\ \emph{June 2025 -- September 2025}}
-\begin{resbullets}
-  \item Built an Android background service for resumable GCS transfers of 200K--400K images (up to 300GB) per scan
-  \item Built reliable large-file transfers with resumability, chunking, retries, network monitoring, and authentication
-  \item Implemented charging- and network-aware upload scheduling with multithreaded bursts, reaching 200Mbps throughput
-\end{resbullets}
-
-\vspace{1pt}
-\entryl{https://lepsucd.com/}{Embedded Systems Research Assistant}{Qt Creator, Doxygen, Lambda, API Gateway}
-       {\clink{https://lepsucd.com/}{Laboratory for Embedded and Programmable Systems}}
-       {Davis, CA \textbar\ \emph{July 2024 -- February 2025}}
-\begin{resbullets}
-  \item Extended a Qt signal-processing GUI to visualize frequency-domain data using FFT with a variable 1--16 second sample rate
-  \item Built a Qt-based iPhone application to wirelessly synchronize data with a desktop Qt application over websocket
-\end{resbullets}
-
-% ================= projects =================
-\sectionhead{PROJECTS}
-
-\entryp{\href{https://jasonfeng365.github.io/canis/}{CANIS}}
-      {Spring, Gradle, OCI, Google Apps Script, \clink{https://jmesnil.net/stomp-websocket/doc/}{STOMP}}
-      {\clink{https://jasonfeng365.github.io/canis/}{Contest Administration, Notifications, and Information System}}
-      {Project deployed at UC Davis + Sierra \textbar\ \emph{July 2024 -- Present}}
-\begin{resbullets}
-  \item Independently developed a Spring web app automating contest administration, serving contests with 110+ contestants
-  \item Deployed and maintained REST and STOMP websocket server on OCI for signup data and schedulable notifications
-  \item Built a real-time information system with customizable notifications, live stats, and Google SSO for multiple organizers
-\end{resbullets}
-
-\vspace{1pt}
-\entryp{\href{https://github.com/UCD-193AB-ws24/CycleGuardFrontend}{CycleGuard}}
-      {Flutter, Spring, Cloud Run, DynamoDB}
-      {\clink{https://github.com/UCD-193AB-ws24/CycleGuardFrontend}{Gamified embedded smart helmet and smartphone interface}}
-      {UC Davis Capstone Project \textbar\ \emph{January 2025 -- June 2025}}
-\begin{resbullets}
-  \item Built a cross-platform mobile app with a 7-person team, integrating a custom smart helmet over Bluetooth Low Energy
-  \item Designed and implemented a \clink{https://github.com/UCD-193AB-ws24/CycleGuardBackend}{Spring backend}, including API and application logic, deployed on Google Cloud Run
-\end{resbullets}
-
-\vspace{1pt}
-\entryp{\href{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/}{Build Your Own Labyrinth}}
-      {C, Flask, AWS IoT, Bootstrap, Vue.js, Fabric.js}
-      {\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/}{2.5D isomorphic maze game for TI LaunchPad microcontroller}}
-      {UC Davis Embedded Systems \textbar\ \emph{May 2024 -- June 2024}}
-\begin{resbullets}
-  \item Built a \clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/about/\#implementation}{2.5D isomorphic rendering and physics engine} from scratch in C for a TI LaunchPad with a 128×128 display
-  \item Developed a full-stack level creation pipeline connecting an AWS IoT REST API and Fabric.js \clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/level-editor/}{editor}/\clink{https://jasonfeng365.github.io/BuildYourOwnLabyrinth/levels-and-leaderboards/}{viewer}
-\end{resbullets}
-
-% ================= education =================
-\sectionhead{EDUCATION}
-
-\noindent\textbf{UCLA Samueli School of Engineering}\hfill\textbf{\color{graytext}Los Angeles, CA}\\
-\noindent{\color{graytext}M.S.\ Computer Science; GPA 3.85; expected June 2027}\hfill{\color{lightgray}\emph{September 2025 -- June 2027}}\\
-\noindent{\color{graytext}Relevant coursework: Software Engineering, Big Data Systems, NLP, Accelerating Science with Generative AI}\\
-\noindent{\color{graytext}Teaching Assistant, Software Construction: led 60 students in React, Node.js, and Python full-stack development}
-
-\vspace{3pt}
-\noindent\textbf{UC Davis College of Engineering}\hfill\textbf{\color{graytext}Davis, CA}\\
-\noindent{\color{graytext}Sole recipient of the \clink{https://cs.ucdavis.edu/news/outstanding-senior-spotlight-jason-feng}{2025 Computer Science and Engineering Outstanding Senior award}}\hfill{\color{lightgray}\emph{September 2023 -- June 2025}}\\
-\noindent{\color{graytext}Computer Science and Engineering, B.S. with highest honors; GPA 4.0}
 
 % ================= skills =================
 \sectionhead{SKILLS}
